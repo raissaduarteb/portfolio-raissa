@@ -1,0 +1,15 @@
+{
+  "name": "portfolio-raissa-duarte",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Portfólio UX/UI + Front-End — Raissa Duarte Braga",
+  "scripts": {
+    "build:css": "tailwindcss -i ./src/input.css -o ./styles.css",
+    "build:css:min": "tailwindcss -i ./src/input.css -o ./styles.css --minify",
+    "dev:css": "tailwindcss -i ./src/input.css -o ./styles.css --watch"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.3.3",
+    "tailwindcss": "^4.3.3"
+  }
+}

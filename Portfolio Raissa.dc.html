@@ -1,0 +1,1284 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script src="./support.js"></script>
+  </head>
+  <body>
+    <x-dc>
+      <helmet>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link
+          rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin=""
+        />
+        <link
+          href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&amp;family=DM+Mono:wght@400&amp;display=swap"
+          rel="stylesheet"
+        />
+        <link rel="stylesheet" href="./styles.css" />
+      </helmet>
+      <div class="pf" data-lang="{{ lang }}" style="--accent: {{ accent }};">
+        <!-- ============================ HEADER ============================ -->
+        <header class="site-header">
+          <div class="shell header-bar">
+            <a href="#top" class="brand">
+              Raissa Duarte
+              <span class="brand-dot"></span>
+            </a>
+
+            <nav class="nav-desktop">
+              <a href="#projetos" class="nav-link"
+                ><span data-pt="">Projetos</span><span data-en="">Work</span></a
+              >
+              <a href="#sobre" class="nav-link"
+                ><span data-pt="">Sobre</span><span data-en="">About</span></a
+              >
+              <a href="#experiencia" class="nav-link"
+                ><span data-pt="">Experiência</span
+                ><span data-en="">Experience</span></a
+              >
+              <a href="#contato" class="nav-link"
+                ><span data-pt="">Contato</span
+                ><span data-en="">Contact</span></a
+              >
+            </nav>
+
+            <button type="button" class="lang-btn" onClick="{{ toggleLang }}">
+              <span data-pt="">PT / EN</span><span data-en="">EN / PT</span>
+            </button>
+
+            <button
+              type="button"
+              class="burger"
+              data-open="{{ menuOpen }}"
+              aria-expanded="{{ menuOpen }}"
+              aria-controls="menu-mobile"
+              aria-label="{{ menuLabel }}"
+              onClick="{{ toggleMenu }}"
+            >
+              <span class="burger-bar"></span>
+              <span class="burger-bar"></span>
+              <span class="burger-bar"></span>
+            </button>
+          </div>
+
+          <div id="menu-mobile" class="nav-mobile" data-open="{{ menuOpen }}">
+            <nav class="shell nav-mobile-inner">
+              <a
+                href="#projetos"
+                class="nav-mobile-link"
+                onClick="{{ closeMenu }}"
+                ><span data-pt="">Projetos</span><span data-en="">Work</span></a
+              >
+              <a href="#sobre" class="nav-mobile-link" onClick="{{ closeMenu }}"
+                ><span data-pt="">Sobre</span><span data-en="">About</span></a
+              >
+              <a
+                href="#skills"
+                class="nav-mobile-link"
+                onClick="{{ closeMenu }}"
+                ><span data-pt="">Ferramentas</span
+                ><span data-en="">Tools</span></a
+              >
+              <a
+                href="#experiencia"
+                class="nav-mobile-link"
+                onClick="{{ closeMenu }}"
+                ><span data-pt="">Experiência</span
+                ><span data-en="">Experience</span></a
+              >
+              <a
+                href="#contato"
+                class="nav-mobile-link"
+                onClick="{{ closeMenu }}"
+                ><span data-pt="">Contato</span
+                ><span data-en="">Contact</span></a
+              >
+            </nav>
+          </div>
+        </header>
+
+        <!-- ============================= HERO ============================= -->
+        <section
+          id="top"
+          class="shell pt-[clamp(56px,11vh,128px)] pb-[clamp(40px,8vh,80px)]"
+        >
+          <p class="eyebrow mb-[clamp(20px,4vh,34px)]">
+            <span data-pt="">UX/UI &amp; Front-End · Fortaleza, CE</span
+            ><span data-en="">UX/UI &amp; Front-End · Fortaleza, Brazil</span>
+          </p>
+
+          <h1
+            class="max-w-[17ch] font-serif text-[clamp(34px,7.2vw,92px)] font-normal leading-[1.02] tracking-[-0.02em] text-pretty"
+          >
+            <span data-pt=""
+              >Desenho e construo interfaces que funcionam
+              <em class="italic text-accent">na prática</em>.</span
+            >
+            <span data-en=""
+              >I design and build interfaces that
+              <em class="italic text-accent">actually work</em>.</span
+            >
+          </h1>
+
+          <div
+            class="mt-[clamp(32px,6vh,56px)] flex flex-wrap items-end gap-[clamp(24px,5vw,64px)]"
+          >
+            <p
+              class="max-w-[46ch] grow basis-[340px] text-[clamp(16px,1.6vw,18px)] leading-[1.65] text-body text-pretty"
+            >
+              <span data-pt=""
+                >Estudante de Análise e Desenvolvimento de Sistemas com prática
+                nas duas pontas: participo da definição das interfaces e também
+                da construção.</span
+              >
+              <span data-en=""
+                >Systems Analysis &amp; Development student working on both ends
+                of the product: I help define the interfaces and I ship them
+                too.</span
+              >
+            </p>
+            <div class="flex max-w-full flex-wrap gap-3">
+              <a href="#projetos" class="btn btn-dark">
+                <span data-pt="">Ver projetos</span
+                ><span data-en="">See the work</span>
+                <span class="font-mono">↓</span>
+              </a>
+              <a
+                href="assets/cv-raissa-duarte-braga.pdf"
+                download=""
+                class="btn btn-outline"
+              >
+                <span data-pt="">Baixar currículo</span
+                ><span data-en="">Download CV</span>
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <!-- =========================== PROJETOS =========================== -->
+        <section id="projetos" class="shell py-[clamp(48px,9vh,96px)]">
+          <div class="section-head">
+            <h2 class="section-title">
+              <span data-pt="">Projetos selecionados</span
+              ><span data-en="">Selected work</span>
+            </h2>
+            <span class="font-mono text-xs text-faint">05</span>
+          </div>
+
+          <div
+            class="grid items-stretch gap-[clamp(20px,3vh,28px)] grid-cols-[repeat(auto-fit,minmax(min(420px,100%),1fr))]"
+          >
+            <!-- 01 — Hinário CCF -->
+            <div
+              class="proj-slot"
+              style="order: {{ ord1 }}; grid-column: {{ col1 }};"
+            >
+              <sc-if value="{{ exp1 }}" hint-placeholder-val="{{ true }}">
+                <article
+                  data-panel="01"
+                  data-screen-label="01"
+                  class="proj-panel"
+                >
+                  <div class="proj-panel-top">
+                    <div class="proj-panel-body">
+                      <div class="proj-meta">
+                        <span class="proj-num">01</span>
+                        <span class="proj-rule"></span>
+                        <span class="proj-kind">App · UX/UI</span>
+                      </div>
+                      <h3 class="proj-title">Hinário CCF</h3>
+                      <p class="proj-lead">
+                        <span data-pt=""
+                          >Aplicativo web de hinário para uma igreja: busca por
+                          número, título ou trecho da letra sobre um banco de
+                          dados de hinos, com leitura confortável em tema claro
+                          e escuro e ajustes de tipografia.</span
+                        >
+                        <span data-en=""
+                          >A hymnal web app for a church: search by number,
+                          title or lyric snippet over a hymn database, with
+                          comfortable reading in light and dark themes and
+                          adjustable typography.</span
+                        >
+                      </p>
+                      <ul class="proj-points">
+                        <li class="proj-point">
+                          <span data-pt=""
+                            >Busca e navegação por hinos com banco de
+                            dados</span
+                          ><span data-en=""
+                            >Hymn search and navigation over a database</span
+                          >
+                        </li>
+                        <li class="proj-point">
+                          <span data-pt=""
+                            >Tema claro e escuro para uso no culto</span
+                          ><span data-en=""
+                            >Light and dark themes for use during service</span
+                          >
+                        </li>
+                        <li class="proj-point">
+                          <span data-pt=""
+                            >Design system próprio: cores, tipografia e
+                            componentes</span
+                          ><span data-en=""
+                            >Own design system: color, type and components</span
+                          >
+                        </li>
+                      </ul>
+                      <div class="tags mt-auto pt-3">
+                        <span class="tag">Figma</span>
+                        <span class="tag">Design System</span>
+                        <span class="tag">Mobile</span>
+                        <span class="tag">Prototipação</span>
+                      </div>
+                    </div>
+                    <div class="proj-stage proj-stage-trio">
+                      <div class="phone phone--bleed">
+                        <img src="assets/hinario-inicial.png" alt="Hinário CCF — tela inicial" />
+                      </div>
+                      <div class="phone phone--bleed phone--drop">
+                        <img src="assets/hinario-letra.png" alt="Hinário CCF — tela da letra" />
+                      </div>
+                      <div class="phone phone--bleed">
+                        <img src="assets/hinario-letra-dark.png" alt="Hinário CCF — letra em tema escuro" />
+                      </div>
+                    </div>
+                  </div>
+                  <div class="proj-strip">
+                    <div class="phone phone--fit">
+                      <img src="assets/hinario-selecoes.png" alt="Hinário CCF — seleções" />
+                    </div>
+                    <div class="phone phone--fit">
+                      <img src="assets/hinario-ajustes.png" alt="Hinário CCF — ajustes de leitura" />
+                    </div>
+                    <img
+                      src="assets/hinario-ds.png"
+                      alt="Hinário CCF — design system"
+                      class="proj-strip-img"
+                    />
+                  </div>
+                </article>
+              </sc-if>
+              <sc-if value="{{ card1 }}" hint-placeholder-val="{{ false }}">
+                <article
+                  data-screen-label="01"
+                  role="button"
+                  tabindex="0"
+                  onClick="{{ open1 }}"
+                  onKeyDown="{{ key1 }}"
+                  class="proj-card"
+                >
+                  <div class="proj-card-media">
+                    <img
+                      src="assets/hinario-inicial.png"
+                      alt="Hinário CCF — tela inicial"
+                      class="proj-card-img"
+                    />
+                  </div>
+                  <div class="proj-card-body">
+                    <div class="proj-meta">
+                      <span class="proj-num">01</span>
+                      <span class="proj-rule"></span>
+                      <span class="proj-kind">App · UX/UI</span>
+                    </div>
+                    <h3 class="proj-card-title">Hinário CCF</h3>
+                    <p class="proj-card-lead">
+                      <span data-pt=""
+                        >Aplicativo de hinário com busca sobre banco de dados,
+                        tema claro e escuro e ajustes de leitura.</span
+                      >
+                      <span data-en=""
+                        >Hymnal app with database-backed search, light and dark
+                        themes and reading controls.</span
+                      >
+                    </p>
+                    <span class="proj-open">
+                      <span data-pt="">Abrir projeto</span
+                      ><span data-en="">Open project</span> <span>→</span>
+                    </span>
+                  </div>
+                </article>
+              </sc-if>
+            </div>
+
+            <!-- 02 — T7 Store -->
+            <div
+              class="proj-slot"
+              style="order: {{ ord2 }}; grid-column: {{ col2 }};"
+            >
+              <sc-if value="{{ exp2 }}" hint-placeholder-val="{{ false }}">
+                <article
+                  data-panel="02"
+                  data-screen-label="02"
+                  class="proj-panel"
+                >
+                  <div class="proj-panel-top">
+                    <div class="proj-panel-body">
+                      <div class="proj-meta">
+                        <span class="proj-num">02</span>
+                        <span class="proj-rule"></span>
+                        <span class="proj-kind">E-commerce · UX/UI</span>
+                      </div>
+                      <h3 class="proj-title">T7 Store</h3>
+                      <p class="proj-lead">
+                        <span data-pt=""
+                          >Catálogo digital de moda masculina. Do wireframe à
+                          interface final: vitrine, filtros e página de produto.
+                        </span>
+                        <span data-en=""
+                          >Digital catalogue for a menswear store. From
+                          wireframe to final UI: storefront, filters and product
+                          page.</span
+                        >
+                      </p>
+                      <ul class="proj-points">
+                        <li class="proj-point">
+                          <span data-pt=""
+                            >Vitrine virtual e filtros pensados principalmente
+                            para o celulares</span
+                          ><span data-en=""
+                            >Storefront and filters designed mobile-first</span
+                          >
+                        </li>
+                        <li class="proj-point">
+                          <span data-pt=""
+                            >Página de produto com variações, tamanhos e chamada
+                            para o contato</span
+                          ><span data-en=""
+                            >Product page with variants, sizes and a clear call
+                            to contact</span
+                          >
+                        </li>
+                        <li class="proj-point">
+                          <span data-pt=""
+                            >Do wireframe à interface final no Figma</span
+                          ><span data-en=""
+                            >From wireframe to final UI in Figma</span
+                          >
+                        </li>
+                      </ul>
+                      <div class="tags mt-auto pt-3">
+                        <span class="tag">Wireframe</span>
+                        <span class="tag">UI Design</span>
+                        <span class="tag">Figma</span>
+                        <span class="tag">E-commerce</span>
+                      </div>
+                    </div>
+                    <div class="proj-stage">
+                      <img
+                        src="assets/t7-produto.png"
+                        alt="T7 Store — tela de produto"
+                        class="proj-stage-img"
+                      />
+                    </div>
+                  </div>
+                  <div class="proj-strip">
+                    <img
+                      src="assets/t7-wire1.png"
+                      alt="T7 Store — wireframe da vitrine"
+                      class="proj-strip-img"
+                    />
+                    <img
+                      src="assets/t7-wire2.png"
+                      alt="T7 Store — wireframe do produto"
+                      class="proj-strip-img"
+                    />
+                    <div class="phone phone--fit">
+                      <img src="assets/t7-vitrine.png" alt="T7 Store — vitrine com mais vendidos e novidades" />
+                    </div>
+                    <div class="phone phone--fit">
+                      <img src="assets/t7-categorias.png" alt="T7 Store — menu de categorias aberto" />
+                    </div>
+                  </div>
+                </article>
+              </sc-if>
+              <sc-if value="{{ card2 }}" hint-placeholder-val="{{ true }}">
+                <article
+                  data-screen-label="02"
+                  role="button"
+                  tabindex="0"
+                  onClick="{{ open2 }}"
+                  onKeyDown="{{ key2 }}"
+                  class="proj-card"
+                >
+                  <div class="proj-card-media">
+                    <img
+                      src="assets/t7-produto.png"
+                      alt="T7 Store — tela de produto"
+                      class="proj-card-img"
+                    />
+                  </div>
+                  <div class="proj-card-body">
+                    <div class="proj-meta">
+                      <span class="proj-num">02</span>
+                      <span class="proj-rule"></span>
+                      <span class="proj-kind">E-commerce · UX/UI</span>
+                    </div>
+                    <h3 class="proj-card-title">T7 Store</h3>
+                    <p class="proj-card-lead">
+                      <span data-pt=""
+                        >Catálogo digital de moda masculina. Do wireframe à
+                        interface final, pensado para o celular.</span
+                      >
+                      <span data-en=""
+                        >Digital catalogue for a menswear store. From wireframe
+                        to final UI, built for mobile.</span
+                      >
+                    </p>
+                    <span class="proj-open">
+                      <span data-pt="">Abrir projeto</span
+                      ><span data-en="">Open project</span> <span>→</span>
+                    </span>
+                  </div>
+                </article>
+              </sc-if>
+            </div>
+
+            <!-- 03 — Casa Mandica -->
+            <div
+              class="proj-slot"
+              style="order: {{ ord3 }}; grid-column: {{ col3 }};"
+            >
+              <sc-if value="{{ exp3 }}" hint-placeholder-val="{{ false }}">
+                <article
+                  data-panel="03"
+                  data-screen-label="03"
+                  class="proj-panel"
+                >
+                  <div class="proj-panel-top">
+                    <div class="proj-panel-body">
+                      <div class="proj-meta">
+                        <span class="proj-num">03</span>
+                        <span class="proj-rule"></span>
+                        <span class="proj-kind">Landing page · Freelance</span>
+                      </div>
+                      <h3 class="proj-title">Casa Mandica</h3>
+                      <p class="proj-lead">
+                        <span data-pt=""
+                          >Landing page para um espaço de eventos. Comecei pelo
+                          wireframe da narrativa — espaço, estrutura, prova
+                          social, orçamento — e cheguei ao protótipo navegável
+                          com foco em contato.</span
+                        >
+                        <span data-en=""
+                          >Landing page for an events venue. Started from the
+                          narrative wireframe — the space, the setup, social
+                          proof, quote request — and landed on a clickable
+                          prototype aimed at contact.</span
+                        >
+                      </p>
+                      <ul class="proj-points">
+                        <li class="proj-point">
+                          <span data-pt=""
+                            >Narrativa da página: o espaço, a estrutura, a prova
+                            social e o orçamento</span
+                          ><span data-en=""
+                            >Page narrative: the space, the setup, social proof
+                            and the quote</span
+                          >
+                        </li>
+                        <li class="proj-point">
+                          <span data-pt=""
+                            >Wireframe fechado antes de qualquer decisão
+                            visual</span
+                          ><span data-en=""
+                            >Wireframe settled before any visual decision</span
+                          >
+                        </li>
+                        <li class="proj-point">
+                          <span data-pt=""
+                            >Protótipo navegável com foco no pedido de
+                            contato</span
+                          ><span data-en=""
+                            >Clickable prototype focused on the contact
+                            request</span
+                          >
+                        </li>
+                      </ul>
+                      <div class="tags mt-auto pt-3">
+                        <span class="tag">Freelance</span>
+                        <span class="tag">Wireframe</span>
+                        <span class="tag">Protótipo</span>
+                        <span class="tag">Landing page</span>
+                      </div>
+                    </div>
+                    <div class="proj-stage">
+                      <img
+                        src="assets/mandica-proto.png"
+                        alt="Casa Mandica — protótipo da landing page"
+                        class="proj-stage-img"
+                      />
+                    </div>
+                  </div>
+                  <div class="proj-strip">
+                    <img
+                      src="assets/mandica-wire1.png"
+                      alt="Casa Mandica — wireframe, parte 1"
+                      class="proj-strip-img"
+                    />
+                    <img
+                      src="assets/mandica-wire2.png"
+                      alt="Casa Mandica — wireframe, parte 2"
+                      class="proj-strip-img"
+                    />
+                  </div>
+                </article>
+              </sc-if>
+              <sc-if value="{{ card3 }}" hint-placeholder-val="{{ true }}">
+                <article
+                  data-screen-label="03"
+                  role="button"
+                  tabindex="0"
+                  onClick="{{ open3 }}"
+                  onKeyDown="{{ key3 }}"
+                  class="proj-card"
+                >
+                  <div class="proj-card-media">
+                    <img
+                      src="assets/mandica-proto.png"
+                      alt="Casa Mandica — landing page"
+                      class="proj-card-img"
+                    />
+                  </div>
+                  <div class="proj-card-body">
+                    <div class="proj-meta">
+                      <span class="proj-num">03</span>
+                      <span class="proj-rule"></span>
+                      <span class="proj-kind">Landing page · Freelance</span>
+                    </div>
+                    <h3 class="proj-card-title">Casa Mandica</h3>
+                    <p class="proj-card-lead">
+                      <span data-pt=""
+                        >Landing page para um espaço de eventos, do wireframe da
+                        narrativa ao protótipo navegável.</span
+                      >
+                      <span data-en=""
+                        >Landing page for an events venue, from narrative
+                        wireframe to clickable prototype.</span
+                      >
+                    </p>
+                    <span class="proj-open">
+                      <span data-pt="">Abrir projeto</span
+                      ><span data-en="">Open project</span> <span>→</span>
+                    </span>
+                  </div>
+                </article>
+              </sc-if>
+            </div>
+
+            <!-- 04 — Comunidade Cristã em Fortaleza -->
+            <div
+              class="proj-slot"
+              style="order: {{ ord4 }}; grid-column: {{ col4 }};"
+            >
+              <sc-if value="{{ exp4 }}" hint-placeholder-val="{{ false }}">
+                <article
+                  data-panel="04"
+                  data-screen-label="04"
+                  class="proj-panel"
+                >
+                  <div class="proj-panel-top">
+                    <div class="proj-panel-body">
+                      <div class="proj-meta">
+                        <span class="proj-num">04</span>
+                        <span class="proj-rule"></span>
+                        <span class="proj-kind">Landing page · Front-end</span>
+                      </div>
+                      <h3 class="proj-title">Comunidade Cristã em Fortaleza</h3>
+                      <p class="proj-lead">
+                        <span data-pt=""
+                          >Site da CCF, feito para quem chega pela primeira vez:
+                          horários, endereço e próximos passos claros. Direção
+                          de estilo própria — paleta, tipografia e componentes
+                          definidos antes da tela.</span
+                        >
+                        <span data-en=""
+                          >Community site built for first-time visitors: service
+                          times, address and clear next steps. Its own style
+                          direction — palette, type and components defined
+                          before the screens.</span
+                        >
+                      </p>
+                      <ul class="proj-points">
+                        <li class="proj-point">
+                          <span data-pt=""
+                            >Feito para a primeira visita: horários, endereço e
+                            próximos passos</span
+                          ><span data-en=""
+                            >Built for the first visit: times, address and next
+                            steps</span
+                          >
+                        </li>
+                        <li class="proj-point">
+                          <span data-pt=""
+                            >Direção de estilo própria: paleta, tipografia e
+                            componentes</span
+                          ><span data-en=""
+                            >Own style direction: palette, type and
+                            components</span
+                          >
+                        </li>
+                        <li class="proj-point">
+                          <span data-pt=""
+                            >Layout responsivo implementado no front-end</span
+                          ><span data-en=""
+                            >Responsive layout implemented in the
+                            front-end</span
+                          >
+                        </li>
+                      </ul>
+                      <div class="tags mt-auto pt-3">
+                        <span class="tag">Style guide</span>
+                        <span class="tag">Responsivo</span>
+                        <span class="tag">Front-end</span>
+                      </div>
+                    </div>
+                    <div class="proj-stage">
+                      <img
+                        src="assets/ccf-inicial.png"
+                        alt="CCF — landing page"
+                        class="proj-stage-img"
+                      />
+                    </div>
+                  </div>
+                  <div class="proj-shots">
+                    <img
+                      src="assets/ccf-quem-somos.png"
+                      alt="CCF — seção Quem somos, com foto e chamadas para o espaço e a visão da igreja"
+                    />
+                    <img
+                      src="assets/ccf-reunioes.png"
+                      alt="CCF — seção Nossas reuniões, com os encontros da semana em cartões"
+                    />
+                    <img
+                      src="assets/ccf-contribuicao.png"
+                      alt="CCF — seção de contribuição, com chaves Pix e dados bancários"
+                    />
+                  </div>
+                  <div class="proj-strip">
+                    <img
+                      src="assets/ccf-estilo.png"
+                      alt="CCF — direção de estilo"
+                      class="proj-strip-img"
+                    />
+                  </div>
+                </article>
+              </sc-if>
+              <sc-if value="{{ card4 }}" hint-placeholder-val="{{ true }}">
+                <article
+                  data-screen-label="04"
+                  role="button"
+                  tabindex="0"
+                  onClick="{{ open4 }}"
+                  onKeyDown="{{ key4 }}"
+                  class="proj-card"
+                >
+                  <div class="proj-card-media">
+                    <img
+                      src="assets/ccf-inicial.png"
+                      alt="CCF — landing page"
+                      class="proj-card-img"
+                    />
+                  </div>
+                  <div class="proj-card-body">
+                    <div class="proj-meta">
+                      <span class="proj-num">04</span>
+                      <span class="proj-rule"></span>
+                      <span class="proj-kind">Landing page · Front-end</span>
+                    </div>
+                    <h3 class="proj-card-title">
+                      Comunidade Cristã em Fortaleza
+                    </h3>
+                    <p class="proj-card-lead">
+                      <span data-pt=""
+                        >Site da comunidade para quem chega pela primeira vez:
+                        horários, endereço e próximos passos.</span
+                      >
+                      <span data-en=""
+                        >Community site for first-time visitors: service times,
+                        address and next steps.</span
+                      >
+                    </p>
+                    <span class="proj-open">
+                      <span data-pt="">Abrir projeto</span
+                      ><span data-en="">Open project</span> <span>→</span>
+                    </span>
+                  </div>
+                </article>
+              </sc-if>
+            </div>
+
+            <!-- 05 — Kiuin -->
+            <div
+              class="proj-slot"
+              style="order: {{ ord5 }}; grid-column: {{ col5 }};"
+            >
+              <sc-if value="{{ exp5 }}" hint-placeholder-val="{{ false }}">
+                <article
+                  data-panel="05"
+                  data-screen-label="05"
+                  class="proj-panel"
+                >
+                  <div class="proj-panel-top">
+                    <div class="proj-panel-body">
+                      <div class="proj-meta">
+                        <span class="proj-num">05</span>
+                        <span class="proj-rule"></span>
+                        <span class="proj-kind">Produto · Saúde</span>
+                      </div>
+                      <h3 class="proj-title">
+                        <span data-pt="">Kiuin — fila de atendimento</span
+                        ><span data-en="">Kiuin — queue management</span>
+                      </h3>
+                      <p class="proj-lead">
+                        <span data-pt=""
+                          >Tela de fila para clínicas e hospitais: quem está
+                          sendo chamado, quem vem depois e quanto falta, legível
+                          de longe na sala de espera e operável pela recepção.
+                          Interface e implementação em React.</span
+                        >
+                        <span data-en=""
+                          >Queue screen for clinics and hospitals: who is being
+                          called, who is next and how long is left — readable
+                          across a waiting room and operable from the front
+                          desk. UI and React implementation.</span
+                        >
+                      </p>
+                      <ul class="proj-points">
+                        <li class="proj-point">
+                          <span data-pt=""
+                            >Painel legível de longe, do outro lado da sala de
+                            espera</span
+                          ><span data-en=""
+                            >Panel readable from across the waiting room</span
+                          >
+                        </li>
+                        <li class="proj-point">
+                          <span data-pt=""
+                            >Chamada atual, próximos e tempo estimado em
+                            hierarquia clara</span
+                          ><span data-en=""
+                            >Now serving, next up and estimated wait in a clear
+                            hierarchy</span
+                          >
+                        </li>
+                        <li class="proj-point">
+                          <span data-pt=""
+                            >Interface e implementação em React e Tailwind</span
+                          ><span data-en=""
+                            >UI and implementation in React and Tailwind</span
+                          >
+                        </li>
+                      </ul>
+                      <div class="tags mt-auto pt-3">
+                        <span class="tag">React</span>
+                        <span class="tag">Tailwind</span>
+                        <span class="tag">Produto</span>
+                        <span class="tag">Saúde</span>
+                      </div>
+                    </div>
+                    <div class="proj-stage">
+                      <img
+                        src="assets/kiuin-chamada.png"
+                        alt="Kiuin — painel de chamada da sala de espera: paciente chamado, consultório e últimas chamadas"
+                        class="proj-stage-img proj-stage-img--wide"
+                      />
+                    </div>
+                  </div>
+                  <div class="proj-shots">
+                    <img
+                      src="assets/kiuin-chamada-prioridade.png"
+                      alt="Kiuin — mesmo painel na chamada de atendimento prioritário, com o tipo destacado em vermelho"
+                    />
+                  </div>
+                </article>
+              </sc-if>
+              <sc-if value="{{ card5 }}" hint-placeholder-val="{{ true }}">
+                <article
+                  data-screen-label="05"
+                  role="button"
+                  tabindex="0"
+                  onClick="{{ open5 }}"
+                  onKeyDown="{{ key5 }}"
+                  class="proj-card"
+                >
+                  <div class="proj-card-media">
+                    <img
+                      src="assets/kiuin-chamada.png"
+                      alt="Kiuin — painel de chamada da sala de espera"
+                      class="proj-card-img"
+                    />
+                  </div>
+                  <div class="proj-card-body">
+                    <div class="proj-meta">
+                      <span class="proj-num">05</span>
+                      <span class="proj-rule"></span>
+                      <span class="proj-kind">Produto · Saúde</span>
+                    </div>
+                    <h3 class="proj-card-title">
+                      <span data-pt="">Kiuin — fila de atendimento</span
+                      ><span data-en="">Kiuin — queue management</span>
+                    </h3>
+                    <p class="proj-card-lead">
+                      <span data-pt=""
+                        >Tela de fila para clínicas e hospitais, legível de
+                        longe e operável pela recepção.</span
+                      >
+                      <span data-en=""
+                        >Queue screen for clinics and hospitals, readable from
+                        afar and run from the front desk.</span
+                      >
+                    </p>
+                    <span class="proj-open">
+                      <span data-pt="">Abrir projeto</span
+                      ><span data-en="">Open project</span> <span>→</span>
+                    </span>
+                  </div>
+                </article>
+              </sc-if>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================ SOBRE ============================= -->
+        <section
+          id="sobre"
+          class="mt-[clamp(40px,7vh,80px)] border-y border-[#E7DCCD] bg-shell"
+        >
+          <div
+            class="shell grid gap-[clamp(32px,5vw,72px)] py-[clamp(52px,9vh,104px)] grid-cols-[repeat(auto-fit,minmax(min(300px,100%),1fr))]"
+          >
+            <div>
+              <p class="eyebrow mb-5">
+                <span data-pt="">Sobre</span><span data-en="">About</span>
+              </p>
+              <h2
+                class="max-w-[22ch] font-serif text-[clamp(28px,3.8vw,46px)] font-normal leading-[1.14] tracking-[-0.01em] text-pretty"
+              >
+                <span data-pt=""
+                  >Da Farmácia para o Design — uma união extraordinária.</span
+                >
+                <span data-en=""
+                  >I came to design from pharmacy — and brought the method with
+                  me.</span
+                >
+              </h2>
+            </div>
+            <div
+              class="flex max-w-[52ch] flex-col gap-[18px] text-[clamp(15px,1.5vw,17px)] leading-[1.7] text-body"
+            >
+              <p class="text-pretty">
+                <span data-pt=""
+                  >Sou bacharel em Farmácia pela UFC e hoje curso Análise e
+                  Desenvolvimento de Sistemas na UniFametro. Da formação
+                  anterior ficou o hábito de investigar antes de agir, entender
+                  o contexto, testar e avaliar o resultado.</span
+                >
+                <span data-en=""
+                  >I hold a pharmacy degree from UFC and I'm now studying
+                  Systems Analysis &amp; Development at UniFametro. What stayed
+                  from the first degree is the habit of investigating before
+                  acting: understand the context, test, measure the
+                  result.</span
+                >
+              </p>
+              <p class="text-pretty">
+                <span data-pt=""
+                  >Trabalho na Kiuin como desenvolvedora full-stack e UX/UI, e
+                  atendo clientes como freelancer desde 2024 — do levantamento
+                  de necessidades à entrega. Como faço design e código, entrego
+                  interfaces que sobrevivem à implementação: componentes que
+                  existem, estados previstos, responsividade resolvida.</span
+                >
+                <span data-en=""
+                  >I work at Kiuin as a full-stack and UX/UI developer, and I've
+                  been taking on freelance clients since 2024 — from discovery
+                  to delivery. Because I do both design and code, I ship
+                  interfaces that survive implementation: components that exist,
+                  states accounted for, responsiveness solved.</span
+                >
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================ SKILLS ============================ -->
+        <section id="skills" class="shell py-[clamp(52px,9vh,100px)]">
+          <div class="section-head">
+            <h2 class="section-title">
+              <span data-pt="">Ferramentas e competências</span
+              ><span data-en="">Tools &amp; skills</span>
+            </h2>
+          </div>
+
+          <div class="skills-grid">
+            <div class="skill-card">
+              <h3 class="skill-title mb-[18px]">
+                <span data-pt="">Desenvolvimento</span
+                ><span data-en="">Development</span>
+              </h3>
+              <div class="chips">
+                <span class="chip">React</span>
+                <span class="chip">JavaScript</span>
+                <span class="chip">HTML5</span>
+                <span class="chip">CSS3</span>
+                <span class="chip">Tailwind CSS</span>
+                <span class="chip">Styled Components</span>
+                <span class="chip">Git</span>
+                <span class="chip">MySQL</span>
+              </div>
+            </div>
+
+            <div class="skill-card">
+              <h3 class="skill-title mb-[18px]">
+                <span data-pt="">Design e UX</span
+                ><span data-en="">Design &amp; UX</span>
+              </h3>
+              <div class="chips">
+                <span class="chip">Figma</span>
+                <span class="chip">Wireframes</span>
+                <span class="chip"
+                  ><span data-pt="">Prototipação</span
+                  ><span data-en="">Prototyping</span></span
+                >
+                <span class="chip"
+                  ><span data-pt="">Design responsivo</span
+                  ><span data-en="">Responsive design</span></span
+                >
+                <span class="chip">UX Research</span>
+                <span class="chip"
+                  ><span data-pt="">Acessibilidade</span
+                  ><span data-en="">Accessibility</span></span
+                >
+                <span class="chip">Design System</span>
+              </div>
+            </div>
+
+            <div class="skill-card flex flex-col gap-6">
+              <div>
+                <h3 class="skill-title mb-3.5">
+                  <span data-pt="">Idiomas</span
+                  ><span data-en="">Languages</span>
+                </h3>
+                <p class="text-sm leading-[1.6] text-body">
+                  <span data-pt="">Português nativo · Inglês avançado</span
+                  ><span data-en="">Portuguese native · English advanced</span>
+                </p>
+              </div>
+              <div>
+                <h3 class="skill-title mb-3.5">
+                  <span data-pt="">Cursos</span><span data-en="">Courses</span>
+                </h3>
+                <ul class="flex flex-col gap-[7px] text-sm text-body">
+                  <li>
+                    <span data-pt="">UX/UI Design — básico e avançado</span
+                    ><span data-en=""
+                      >UX/UI Design — foundation &amp; advanced</span
+                    >
+                  </li>
+                  <li>HTML &amp; CSS</li>
+                  <li>
+                    <span data-pt="">JavaScript completo</span
+                    ><span data-en="">JavaScript complete</span>
+                  </li>
+                  <li>
+                    <span data-pt="">React completo</span
+                    ><span data-en="">React complete</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ========================== EXPERIÊNCIA ========================= -->
+        <section
+          id="experiencia"
+          class="shell pt-[clamp(20px,4vh,40px)] pb-[clamp(52px,9vh,100px)]"
+        >
+          <div class="section-head">
+            <h2 class="section-title">
+              <span data-pt="">Experiência e formação</span
+              ><span data-en="">Experience &amp; education</span>
+            </h2>
+          </div>
+
+          <div class="flex flex-col">
+            <div class="xp-row">
+              <div>
+                <p class="xp-when mb-1.5">
+                  <span data-pt="">ABR 2026 — ATUAL</span
+                  ><span data-en="">APR 2026 — PRESENT</span>
+                </p>
+                <h3 class="xp-org">Kiuin</h3>
+                <p class="xp-role">
+                  <span data-pt="">Desenvolvedora Full-Stack &amp; UX/UI</span
+                  ><span data-en="">Full-Stack Developer &amp; UX/UI</span>
+                </p>
+              </div>
+              <ul class="xp-list">
+                <li class="xp-item">
+                  <span data-pt=""
+                    >Aplicações web em React, JavaScript e Tailwind CSS.</span
+                  ><span data-en=""
+                    >Web applications in React, JavaScript and Tailwind
+                    CSS.</span
+                  >
+                </li>
+                <li class="xp-item">
+                  <span data-pt=""
+                    >Interfaces e protótipos no Figma com foco em
+                    usabilidade.</span
+                  ><span data-en=""
+                    >Interfaces and prototypes in Figma focused on
+                    usability.</span
+                  >
+                </li>
+                <li class="xp-item">
+                  <span data-pt=""
+                    >Participação em decisões de produto e melhorias de
+                    experiência.</span
+                  ><span data-en=""
+                    >Involvement in product decisions and experience
+                    improvements.</span
+                  >
+                </li>
+              </ul>
+            </div>
+
+            <div class="xp-row">
+              <div>
+                <p class="xp-when mb-1.5">
+                  <span data-pt="">AGO 2024 — ATUAL</span
+                  ><span data-en="">AUG 2024 — PRESENT</span>
+                </p>
+                <h3 class="xp-org">Freelance</h3>
+                <p class="xp-role">
+                  <span data-pt="">Desenvolvedora Full-Stack &amp; UX/UI</span
+                  ><span data-en="">Full-Stack Developer &amp; UX/UI</span>
+                </p>
+              </div>
+              <ul class="xp-list">
+                <li class="xp-item">
+                  <span data-pt=""
+                    >Sites institucionais e interfaces responsivas para pequenas
+                    empresas.</span
+                  ><span data-en=""
+                    >Institutional sites and responsive interfaces for small
+                    businesses.</span
+                  >
+                </li>
+                <li class="xp-item">
+                  <span data-pt=""
+                    >Projeto de ponta a ponta: pesquisa, design, desenvolvimento
+                    e entrega.</span
+                  ><span data-en=""
+                    >End-to-end projects: research, design, development and
+                    delivery.</span
+                  >
+                </li>
+                <li class="xp-item">
+                  <span data-pt=""
+                    >Integração com APIs, responsividade e performance.</span
+                  ><span data-en=""
+                    >API integration, responsiveness and performance.</span
+                  >
+                </li>
+              </ul>
+            </div>
+
+            <div class="xp-row">
+              <div>
+                <p class="xp-when xp-when--past mb-1.5">2024 — 2027</p>
+                <h3 class="xp-org">UniFametro</h3>
+              </div>
+              <p class="xp-text">
+                <span data-pt=""
+                  >Graduação em Análise e Desenvolvimento de Sistemas (em
+                  curso).</span
+                ><span data-en=""
+                  >BSc in Systems Analysis &amp; Development (in
+                  progress).</span
+                >
+              </p>
+            </div>
+
+            <div class="xp-row">
+              <div>
+                <p class="xp-when xp-when--past mb-1.5">2017 — 2022</p>
+                <h3 class="xp-org">
+                  <span data-pt="">Universidade Federal do Ceará</span
+                  ><span data-en="">Federal University of Ceará</span>
+                </h3>
+              </div>
+              <p class="xp-text">
+                <span data-pt="">Bacharelado em Farmácia.</span
+                ><span data-en="">BSc in Pharmacy.</span>
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================ CONTATO =========================== -->
+        <section id="contato" class="bg-ink text-tint">
+          <div
+            class="shell pt-[clamp(64px,12vh,132px)] pb-[clamp(40px,6vh,64px)]"
+          >
+            <p
+              class="mb-6 font-mono text-xs uppercase tracking-[0.16em] text-peach"
+            >
+              <span data-pt="">Contato</span><span data-en="">Contact</span>
+            </p>
+            <h2
+              class="max-w-[20ch] font-serif text-[clamp(30px,6.4vw,76px)] font-normal leading-[1.05] tracking-[-0.02em]"
+            >
+              <span data-pt=""
+                >Aberta a novos projetos — e ao próximo time.</span
+              >
+              <span data-en=""
+                >Open to new projects — and to the next team.</span
+              >
+            </h2>
+
+            <div class="mt-[clamp(32px,5vh,52px)] flex flex-wrap gap-3.5">
+              <a
+                href="mailto:raissadbraga@gmail.com"
+                class="btn btn-light break-words"
+                >raissadbraga@gmail.com</a
+              >
+              <a
+                href="https://www.linkedin.com/in/raissaduarteb/"
+                target="_blank"
+                rel="noreferrer"
+                class="btn btn-on-dark"
+              >
+                LinkedIn <span class="font-mono">↗</span>
+              </a>
+              <a
+                href="https://github.com/raissaduarteb"
+                target="_blank"
+                rel="noreferrer"
+                class="btn btn-on-dark"
+              >
+                GitHub <span class="font-mono">↗</span>
+              </a>
+              <a
+                href="assets/cv-raissa-duarte-braga.pdf"
+                download=""
+                class="btn btn-on-dark"
+              >
+                <span data-pt="">Currículo (PDF)</span
+                ><span data-en="">Resume (PDF)</span>
+                <span class="font-mono">↓</span>
+              </a>
+            </div>
+
+            <div class="contact-meta">
+              <span>Raissa Duarte Braga Pinho · Eusébio, CE</span>
+              <a href="tel:+5585991586842">+55 85 99158-6842</a>
+              <span>© 2026</span>
+            </div>
+          </div>
+        </section>
+      </div>
+    </x-dc>
+    <script
+      type="text/x-dc"
+      data-dc-script
+      data-props='{"defaultLang":{"editor":"enum","options":["pt","en"],"default":"pt","tsType":"&apos;pt&apos; | &apos;en&apos;","section":"Conteúdo"},"accent":{"editor":"color","options":["#C2410C","#0F766E","#7C3AED","#B45309"],"default":"#C2410C","tsType":"string","section":"Aparência"}}'
+    >
+      class Component extends DCLogic {
+        state = { lang: null, open: 1, menu: false };
+        select(n) {
+          const pad = String(n).padStart(2, '0');
+          this.setState({ open: n, menu: false });
+          const card = document.querySelector('#projetos [data-screen-label="' + pad + '"]');
+          if (card) this.glide(Math.max(0, card.getBoundingClientRect().top + window.scrollY - 88));
+          const retarget = () => {
+            const el = document.querySelector('[data-panel="' + pad + '"]');
+            if (!el) return false;
+            this.glide(Math.max(0, el.getBoundingClientRect().top + window.scrollY - 88));
+            return true;
+          };
+          requestAnimationFrame(() => { if (!retarget()) setTimeout(retarget, 120); });
+        }
+        glide(to) {
+          const g = this._g;
+          if (g && this._raf) { g.to = to; g.dist = to - g.from; return; }
+          const from = window.scrollY;
+          if (Math.abs(to - from) < 2) return;
+          this._g = { from, to, dist: to - from, t0: performance.now(), dur: Math.min(760, 340 + Math.abs(to - from) * 0.3) };
+          const step = (t) => {
+            const g2 = this._g;
+            const p = Math.min(1, (t - g2.t0) / g2.dur);
+            const e = 1 - Math.pow(1 - p, 3);
+            window.scrollTo({ top: g2.from + g2.dist * e, behavior: 'instant' });
+            if (p < 1) { this._raf = requestAnimationFrame(step); } else { this._raf = null; this._g = null; }
+          };
+          this._raf = requestAnimationFrame(step);
+        }
+        componentDidMount() {
+          let saved = null;
+          try { saved = localStorage.getItem('rdb-portfolio-lang'); } catch (e) {}
+          this.setState({ lang: saved || this.props.defaultLang || 'pt' });
+
+          // o menu sanduíche só existe abaixo de 768px: ao voltar para desktop,
+          // fecha o estado para não reabrir escondido na próxima redução de tela.
+          this._onResize = () => {
+            if (window.innerWidth >= 768 && this.state.menu) this.setState({ menu: false });
+          };
+          window.addEventListener('resize', this._onResize);
+
+          // Esc fecha o menu
+          this._onKey = (e) => { if (e.key === 'Escape' && this.state.menu) this.setState({ menu: false }); };
+          document.addEventListener('keydown', this._onKey);
+        }
+        componentWillUnmount() {
+          if (this._onResize) window.removeEventListener('resize', this._onResize);
+          if (this._onKey) document.removeEventListener('keydown', this._onKey);
+        }
+        renderVals() {
+          const lang = this.state.lang || this.props.defaultLang || 'pt';
+          const open = this.state.open;
+          const menu = !!this.state.menu;
+          const vals = {};
+          const others = [1, 2, 3, 4, 5].filter(n => n !== open);
+          const rowsBefore = Math.ceil((open - 1) / 2);
+          const seq = others.slice(0, rowsBefore * 2).concat([open], others.slice(rowsBefore * 2));
+          for (let n = 1; n <= 5; n++) {
+            vals['ord' + n] = (seq.indexOf(n) + 1) * 10;
+            vals['col' + n] = n === open ? '1 / -1' : 'auto';
+          }
+          for (let n = 1; n <= 5; n++) {
+            vals['exp' + n] = open === n;
+            vals['card' + n] = open !== n;
+            vals['open' + n] = () => this.select(n);
+            vals['key' + n] = (e) => {
+              if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); this.select(n); }
+            };
+          }
+          return Object.assign(vals, {
+            lang,
+            accent: this.props.accent || '#C2410C',
+            menuOpen: menu ? 'true' : 'false',
+            menuLabel: menu
+              ? (lang === 'en' ? 'Close menu' : 'Fechar menu')
+              : (lang === 'en' ? 'Open menu' : 'Abrir menu'),
+            toggleMenu: () => this.setState({ menu: !this.state.menu }),
+            closeMenu: () => this.setState({ menu: false }),
+            toggleLang: () => {
+              const next = lang === 'pt' ? 'en' : 'pt';
+              try { localStorage.setItem('rdb-portfolio-lang', next); } catch (e) {}
+              this.setState({ lang: next });
+            }
+          });
+        }
+      }
+    </script>
+  </body>
+</html>

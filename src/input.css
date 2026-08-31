@@ -1,0 +1,491 @@
+/* ------------------------------------------------------------------ *
+ * Portfólio Raissa Duarte — fonte Tailwind CSS v4
+ *
+ * Compila para ../styles.css:
+ *   npm run build:css     (uma vez)
+ *   npm run dev:css       (watch)
+ *
+ * Preflight (o reset global do Tailwind) fica DESLIGADO de propósito:
+ * este arquivo é carregado dentro do runtime do canvas (support.js) e um
+ * reset global afetaria a interface do editor. O reset abaixo é escopado
+ * em .pf, a raiz do portfólio.
+ * ------------------------------------------------------------------ */
+
+@layer theme, base, components, utilities;
+
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities) source(none);
+
+@source "./*.dc.html";
+@source "../*.dc.html";
+
+/* ------------------------------------------------------------------ *
+ * 1. Tokens
+ * ------------------------------------------------------------------ */
+@theme {
+  --color-ink:         #26211D;  /* texto principal */
+  --color-ink-line:    #3B342E;  /* divisórias sobre fundo escuro */
+  --color-body:        #5E554D;  /* parágrafos */
+  --color-muted:       #7C7168;
+  --color-faint:       #9A8E82;
+
+  --color-cream:       #FAF7F2;  /* fundo da página */
+  --color-paper:       #FFFDFB;  /* cartões */
+  --color-shell:       #F4EDE4;  /* faixa "Sobre" */
+  --color-tint:        #F6EFE7;  /* chips / texto sobre escuro */
+  --color-sand:        #F1E7DA;  /* palco das imagens */
+  --color-sand-deep:   #EADFCF;
+  --color-peach:       #E9A784;
+
+  --color-line:        #E2D6C7;
+  --color-line-soft:   #EBE1D4;
+  --color-line-strong: #D9C9B5;
+  --color-line-dark:   #514840;
+  --color-dash:        #CDBCA8;
+
+  /* sobrescrito em .pf por var(--accent), que vem da prop do canvas */
+  --color-accent:      #C2410C;
+
+  --font-serif: "Instrument Serif", Georgia, serif;
+  --font-sans:  "DM Sans", Helvetica, Arial, sans-serif;
+  --font-mono:  "DM Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --shadow-panel:   0 24px 60px -34px rgb(38 33 29 / 0.24);
+  --shadow-lift:    0 24px 60px -30px rgb(38 33 29 / 0.28);
+  --shadow-shot:    0 18px 40px -22px rgb(38 33 29 / 0.45);
+  --shadow-shot-sm: 0 18px 40px -24px rgb(38 33 29 / 0.40);
+  --shadow-shot-lg: 0 18px 44px -24px rgb(38 33 29 / 0.45);
+
+  /* breakpoint extra: é exatamente onde os projetos quebravam antes */
+  --breakpoint-xs: 30rem; /* 480px */
+
+  --ease-out-soft: cubic-bezier(0.22, 0.8, 0.24, 1);
+}
+
+/* ------------------------------------------------------------------ *
+ * 2. Base (escopado em .pf)
+ * ------------------------------------------------------------------ */
+@layer base {
+  html { scroll-behavior: auto; }
+  html, body { margin: 0; padding: 0; }
+
+  .pf,
+  .pf *,
+  .pf *::before,
+  .pf *::after { box-sizing: border-box; }
+
+  .pf :where(h1, h2, h3, h4, p, figure) { margin: 0; }
+  .pf :where(ul, ol) { margin: 0; padding: 0; list-style: none; }
+  .pf :where(img, svg, video) { display: block; max-width: 100%; }
+  .pf :where(a) { color: inherit; text-decoration: none; }
+  .pf :where(button) {
+    font: inherit;
+    color: inherit;
+    background: none;
+    border: 0;
+    cursor: pointer;
+  }
+
+  /* o header fixo não pode cobrir o alvo das âncoras */
+  .pf :where(section[id]) { scroll-margin-top: 88px; }
+
+  .pf ::selection { background: #F0D9C8; color: #26211D; }
+
+  /* troca de idioma */
+  .pf [data-en] { display: none; }
+  .pf[data-lang="en"] [data-en] { display: revert; }
+  .pf[data-lang="en"] [data-pt] { display: none; }
+}
+
+/* ------------------------------------------------------------------ *
+ * 3. Componentes
+ * ------------------------------------------------------------------ */
+@layer components {
+
+  /* --- raiz --------------------------------------------------------- */
+  .pf {
+    /* liga os utilitários *-accent ao valor vindo da prop do canvas */
+    --color-accent: var(--accent, #C2410C);
+    @apply bg-cream text-ink font-sans font-normal antialiased;
+    min-height: 100vh;
+    /* `clip` em vez de `hidden`: contém estouro horizontal SEM criar um
+       contexto de rolagem, que quebraria o position:sticky do header. */
+    overflow-x: clip;
+  }
+
+  /* --- grade base --------------------------------------------------- */
+  .shell {
+    @apply mx-auto w-full max-w-[1180px] px-[clamp(20px,5vw,48px)];
+  }
+
+  /* --- header ------------------------------------------------------- */
+  .site-header {
+    @apply sticky top-0 z-40 border-b border-line-soft;
+    background: rgb(250 247 242 / 0.82);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+  }
+
+  .header-bar {
+    @apply flex items-center gap-3 py-3 sm:gap-6 sm:py-4;
+  }
+
+  .brand {
+    @apply flex items-baseline gap-2 font-serif text-[20px] tracking-[0.01em] text-ink sm:text-[22px];
+  }
+  .brand-dot {
+    @apply inline-block size-1.5 shrink-0 rounded-full bg-accent;
+  }
+
+  .nav-desktop {
+    @apply ml-auto hidden items-center gap-[clamp(14px,2.4vw,30px)] text-sm tracking-[0.01em] md:flex;
+  }
+  .nav-link {
+    @apply text-muted transition-colors duration-200 hover:text-ink;
+  }
+
+  .lang-btn {
+    @apply ml-auto shrink-0 rounded-full border border-line px-[11px] py-[7px]
+           font-mono text-[11px] tracking-[0.12em] text-muted
+           transition-all duration-200 hover:border-ink hover:text-ink md:ml-0;
+  }
+
+  /* --- botão sanduíche --------------------------------------------- */
+  .burger {
+    @apply flex size-[42px] shrink-0 flex-col items-center justify-center gap-[5px]
+           rounded-full border border-line transition-colors duration-200
+           hover:border-ink md:hidden;
+  }
+  .burger-bar {
+    @apply block h-[1.5px] w-4 rounded-full bg-ink;
+    transition: transform 240ms var(--ease-out-soft), opacity 160ms ease;
+  }
+  .burger[data-open="true"] .burger-bar:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+  .burger[data-open="true"] .burger-bar:nth-child(2) { opacity: 0; }
+  .burger[data-open="true"] .burger-bar:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+  /* --- menu mobile -------------------------------------------------- */
+  .nav-mobile {
+    @apply overflow-hidden md:hidden;
+    max-height: 0;
+    opacity: 0;
+    visibility: hidden;
+    border-top: 1px solid transparent;
+    transition: max-height 320ms var(--ease-out-soft),
+                opacity 200ms ease,
+                visibility 0s linear 320ms;
+  }
+  .nav-mobile[data-open="true"] {
+    max-height: 340px;
+    opacity: 1;
+    visibility: visible;
+    border-top-color: var(--color-line-soft);
+    transition: max-height 340ms var(--ease-out-soft),
+                opacity 220ms ease,
+                visibility 0s;
+  }
+  .nav-mobile-inner {
+    @apply flex flex-col py-2;
+  }
+  .nav-mobile-link {
+    @apply flex items-center justify-between border-b border-line-soft/70 py-3.5
+           text-[15px] text-ink last:border-b-0;
+  }
+  .nav-mobile-link::after {
+    content: "→";
+    @apply font-mono text-xs text-faint;
+  }
+
+  /* --- tipografia de seção ----------------------------------------- */
+  .eyebrow {
+    @apply font-mono text-xs uppercase tracking-[0.16em] text-accent;
+  }
+  .section-head {
+    @apply mb-[clamp(28px,5vh,48px)] flex items-baseline justify-between gap-5
+           border-t border-line pt-[22px];
+  }
+  .section-title {
+    @apply font-serif text-[clamp(26px,3.4vw,40px)] font-normal tracking-[-0.01em];
+  }
+
+  /* --- botões ------------------------------------------------------- */
+  .btn {
+    @apply inline-flex items-center gap-2.5 rounded-full text-sm tracking-[0.01em];
+    transition: transform 200ms ease, background-color 200ms ease,
+                border-color 200ms ease, color 200ms ease;
+  }
+  .btn-dark {
+    @apply bg-ink px-[26px] py-[15px] text-cream;
+  }
+  .btn-dark:hover { @apply -translate-y-0.5 bg-accent text-paper; }
+
+  .btn-outline {
+    @apply border border-line px-6 py-[15px] text-ink;
+  }
+  .btn-outline:hover { @apply -translate-y-0.5 border-ink; }
+
+  .btn-light {
+    @apply bg-tint px-7 py-4 text-[15px] text-ink;
+  }
+  .btn-light:hover { @apply -translate-y-0.5 bg-accent text-paper; }
+
+  .btn-on-dark {
+    @apply border border-line-dark px-[26px] py-4 text-[15px] text-tint;
+  }
+  .btn-on-dark:hover { @apply -translate-y-0.5 border-tint text-paper; }
+
+  /* --- etiquetas ---------------------------------------------------- */
+  .tags { @apply flex flex-wrap gap-2; }
+  .tag {
+    @apply rounded-full border border-line px-3 py-1.5
+           font-mono text-[11px] tracking-[0.06em] text-muted;
+  }
+  .chips { @apply flex flex-wrap gap-2; }
+  .chip {
+    @apply rounded-lg bg-tint px-3 py-[7px] text-sm text-body;
+  }
+
+  /* --- projetos: cabeçalho do item ---------------------------------- */
+  .proj-slot { @apply grid; }
+  .proj-meta { @apply flex items-center gap-3; }
+  .proj-num  { @apply font-mono text-[11px] uppercase tracking-[0.14em] text-accent; }
+  .proj-rule { @apply h-px flex-1 bg-line-soft; }
+  .proj-kind { @apply font-mono text-[11px] tracking-[0.1em] text-faint; }
+
+  /* --- projetos: cartão fechado ------------------------------------- */
+  .proj-card {
+    @apply flex h-full cursor-pointer flex-col overflow-hidden rounded-[28px]
+           border border-line-soft bg-paper;
+    transition: box-shadow 260ms ease, transform 260ms ease, border-color 260ms ease;
+  }
+  .proj-card:hover {
+    @apply -translate-y-[3px] border-line-strong shadow-lift;
+  }
+  .proj-card:focus-visible {
+    @apply outline-2 outline-offset-2 outline-accent;
+  }
+  .proj-card-media {
+    @apply overflow-hidden bg-sand px-5 pt-5 xs:px-7 xs:pt-7;
+  }
+  .proj-card-img {
+    @apply h-[200px] w-full rounded-t-[14px] object-cover object-top shadow-shot-sm xs:h-[260px];
+  }
+  .proj-card-body {
+    @apply flex flex-1 flex-col gap-3.5 p-[clamp(20px,3vw,34px)];
+  }
+  .proj-card-title {
+    @apply font-serif text-[clamp(24px,2.6vw,32px)] font-normal leading-[1.12];
+  }
+  .proj-card-lead {
+    @apply text-[15px] leading-[1.65] text-body text-pretty;
+  }
+  .proj-open {
+    @apply mt-auto inline-flex items-center gap-2 pt-3.5
+           font-mono text-[11px] uppercase tracking-[0.12em] text-accent;
+  }
+
+  /* --- projetos: painel aberto -------------------------------------- */
+  .proj-panel {
+    @apply overflow-hidden rounded-[28px] border border-line bg-paper shadow-panel;
+  }
+  .proj-panel-top {
+    /* min(320px,100%) impede o estouro em telas estreitas */
+    @apply grid items-stretch;
+    grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+  }
+  .proj-panel-body {
+    @apply flex flex-col gap-[18px] p-[clamp(20px,4vw,48px)];
+  }
+  .proj-title {
+    @apply font-serif text-[clamp(26px,3.2vw,40px)] font-normal leading-[1.1];
+  }
+  .proj-lead {
+    @apply max-w-[42ch] text-base leading-[1.65] text-body text-pretty;
+  }
+  .proj-points {
+    @apply flex flex-col gap-[9px] text-sm text-body;
+  }
+  .proj-point { @apply flex gap-2.5; }
+  .proj-point::before {
+    content: "—";
+    @apply shrink-0 text-accent;
+  }
+
+  /* palco da imagem principal */
+  .proj-stage {
+    @apply flex min-h-[260px] items-end overflow-hidden bg-sand
+           px-[clamp(16px,3vw,40px)] pt-[clamp(20px,4vw,44px)] sm:min-h-[340px];
+  }
+  .proj-stage-img {
+    @apply h-[clamp(220px,34vw,420px)] w-full rounded-t-2xl object-cover object-top shadow-shot-lg;
+  }
+  /* captura 16:9 (painel de parede, monitor): mantém o formato inteiro em
+     vez de cortar as laterais, que é o que object-cover faria numa caixa
+     de altura fixa mais quadrada que a imagem. */
+  .proj-stage-img--wide {
+    @apply h-auto w-full rounded-2xl;
+  }
+  /* variação com três telas lado a lado */
+  .proj-stage-trio {
+    @apply grid grid-cols-3 items-end gap-2.5 xs:gap-4;
+  }
+
+  /* --- mockup de celular -------------------------------------------
+     Só para captura real de tela de celular. Board de design system e
+     captura de site desktop continuam como imagem solta. */
+  .phone {
+    @apply relative mx-auto block w-full min-w-0;
+    padding: 6px;
+    border-radius: 30px;
+    background: linear-gradient(150deg, #4B433C 0%, #2C2622 38%, #1B1714 100%);
+    box-shadow:
+      0 20px 44px -22px rgb(38 33 29 / 0.55),
+      inset 0 0 0 1px rgb(255 255 255 / 0.08);
+  }
+  /* botões laterais: volume à esquerda, power à direita */
+  .phone::before,
+  .phone::after {
+    content: "";
+    @apply absolute w-[2px] rounded-[2px] bg-[#171310];
+  }
+  .phone::before { left: -2px; top: 26%; height: 12%; }
+  .phone::after  { right: -2px; top: 33%; height: 16%; }
+
+  .phone img {
+    @apply block h-auto w-full bg-paper;
+    border-radius: 24px;
+  }
+
+  /* nas células da faixa: altura fixa, largura pelo formato da tela,
+     para o celular ficar da mesma altura das imagens soltas ao lado */
+  .phone--fit {
+    height: clamp(220px, 26vw, 380px);
+    width: max-content;
+    max-width: 100%;
+  }
+  .phone--fit img {
+    @apply h-full w-auto;
+  }
+
+  /* no palco: encostado na borda de baixo, cantos arredondados só em cima */
+  .phone--bleed {
+    padding-bottom: 0;
+    border-radius: 26px 26px 0 0;
+  }
+  .phone--bleed img {
+    border-radius: 21px 21px 0 0;
+  }
+  .phone--drop { @apply mb-[34px]; }
+
+  /* palco vazio (placeholder) */
+  .proj-stage-empty {
+    @apply flex min-h-[260px] items-center justify-center p-6 sm:min-h-[340px];
+    background: repeating-linear-gradient(135deg, #F1E7DA 0 10px, #EADFCF 10px 20px);
+  }
+  /* no cartão fechado o palco vazio acompanha a altura da imagem dos outros */
+  .proj-stage-empty--card {
+    @apply min-h-[220px] xs:min-h-[288px] sm:min-h-[288px];
+  }
+  .proj-drop {
+    @apply rounded-[10px] border border-dashed border-dash px-4 py-2.5 text-center
+           font-mono text-xs tracking-[0.08em] text-[#8B7F72];
+    background: rgb(250 247 242 / 0.9);
+  }
+
+  /* faixa inferior de imagens */
+  .proj-strip {
+    @apply grid items-center justify-items-center gap-3 border-t border-line-soft
+           bg-shell p-3 sm:gap-4 sm:p-4;
+    /* mínimo de 150px = nunca cai para uma coluna só no celular. Numa
+       coluna a célula fica larga e baixa, e as capturas (verticais) eram
+       cortadas quase inteiras. Sem efeito no desktop: com 4 imagens ou
+       menos o auto-fit colapsa as trilhas vazias e distribui em 1fr. */
+    grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
+  }
+  .proj-strip-img {
+    @apply h-[clamp(220px,26vw,380px)] w-full rounded-2xl border border-line-soft
+           bg-paper object-cover object-top;
+  }
+
+  /* Telas largas (captura de site desktop) mostradas inteiras, sem corte:
+     recortá-las nas células estreitas de .proj-strip deixaria só a faixa
+     central da imagem visível. */
+  .proj-shots {
+    @apply grid grid-cols-1 gap-4 border-t border-line-soft bg-shell p-3 sm:gap-5 sm:p-4;
+  }
+  .proj-shots img {
+    @apply h-auto w-full rounded-2xl border border-line-soft bg-paper;
+  }
+
+  /* --- skills ------------------------------------------------------- */
+  .skills-grid {
+    @apply grid gap-[clamp(20px,3vw,28px)];
+    grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+  }
+  .skill-card {
+    @apply rounded-[22px] border border-line-soft bg-paper p-7;
+  }
+  .skill-title {
+    @apply font-mono text-xs uppercase tracking-[0.14em] text-ink;
+  }
+
+  /* --- experiência -------------------------------------------------- */
+  .xp-row {
+    @apply grid grid-cols-1 gap-3 border-b border-line-soft py-7 last:border-b-0;
+  }
+  @media (width >= 48rem) {
+    .xp-row {
+      grid-template-columns: minmax(220px, 1fr) 2fr;
+      gap: clamp(12px, 3vw, 48px);
+    }
+  }
+  .xp-when   { @apply font-mono text-xs tracking-[0.1em] text-accent; }
+  .xp-when--past { @apply text-faint; }
+  .xp-org    { @apply font-serif text-[26px] font-normal; }
+  .xp-role   { @apply mt-1 text-sm text-muted; }
+  .xp-list   { @apply flex max-w-[62ch] flex-col gap-2.5 text-[15px] leading-[1.6] text-body; }
+  .xp-item   { @apply flex gap-3; }
+  .xp-item::before {
+    content: "/";
+    @apply shrink-0 text-line-strong;
+  }
+  .xp-text   { @apply max-w-[62ch] text-[15px] leading-[1.6] text-body; }
+
+  /* --- rodapé / contato -------------------------------------------- */
+  .contact-meta {
+    @apply mt-[clamp(56px,10vh,104px)] flex flex-wrap items-baseline justify-between
+           gap-x-5 gap-y-2 border-t border-ink-line pt-6
+           font-mono text-xs tracking-[0.06em] text-faint;
+  }
+}
+
+/* ------------------------------------------------------------------ *
+ * 4. Animações de entrada
+ * ------------------------------------------------------------------ */
+@keyframes panelIn {
+  from { opacity: 0; transform: translateY(14px) scale(0.985); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes cardIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: none; }
+}
+
+.pf [data-panel] {
+  animation: panelIn 480ms var(--ease-out-soft) both;
+}
+.pf [data-panel] img {
+  animation: cardIn 620ms var(--ease-out-soft) both;
+  animation-delay: 140ms;
+}
+.pf #projetos .proj-card {
+  animation: cardIn 380ms var(--ease-out-soft) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pf [data-panel],
+  .pf [data-panel] img,
+  .pf #projetos .proj-card { animation: none; }
+  .pf .burger-bar,
+  .pf .nav-mobile { transition-duration: 1ms; }
+}
